@@ -84,6 +84,25 @@ def linear_regression_predict(ad_cost, sales, new_ad_cost):
         <li><code>prediction</code>：模型對新廣告費的預測結果</li>
     </ul>
 
+    <p>範例：</p>
+
+<pre>
+data = {
+    "ad_cost": [1, 2, 3, 4, 5, 6],
+    "sales": [8, 11, 14, 16, 20, 23]
+}
+
+new_ad_cost = 7
+</pre>
+
+<p>此時模型應回傳：</p>
+
+<pre>
+correct_coef = 2.9714285714285715
+correct_intercept = 4.933333333333334
+correct_prediction = 25.733333333333334
+</pre>
+
     <p>
         注意：請使用 <code>LinearRegression()</code> 建立模型，
         並使用 <code>model.fit(X, y)</code> 訓練模型。
@@ -93,7 +112,7 @@ def linear_regression_predict(ad_cost, sales, new_ad_cost):
 <form method="POST">
     <textarea name="code">{{ code }}</textarea>
     <br>
-    <button type="submit">送出測資</button>
+    <button type="submit">送出程式碼</button>
 </form>
 
 {% if result %}
