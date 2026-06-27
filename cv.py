@@ -157,18 +157,11 @@ def get_cv_score(ad_cost, sales, n_splits):
 
     model = LinearRegression()
 
-    kf = KFold(
-        n_splits=___,      # 請填空
-        shuffle=___,       # 請填空
-        random_state=___   # 請填空
-    )
+    kf = KFold(n_splits=___, shuffle=True, random_state=42)  # 請填空
+
 
     scores = cross_val_score(
-        ___,               # 請填空：模型
-        ___,               # 請填空：X
-        ___,               # 請填空：y
-        cv=___,            # 請填空：KFold
-        scoring="___"      # 請填空
+        # 請填空
     )
 
     cv_score = scores.___()  # 請填空
