@@ -141,9 +141,7 @@ def judge_code(user_code):
             f.write(user_code)
 
         runner_code = r'''
-import numpy as np
-import pandas as pd
-from sklearn.linear_model import LinearRegression
+import math
 
 try:
     import student
@@ -153,46 +151,40 @@ except Exception as e:
     raise SystemExit
 
 
-def get_correct_answer(ad_cost, sales, new_ad_cost):
-    df = pd.DataFrame({
-        "ad_cost": ad_cost,
-        "sales": sales
-    })
-
-    X = df[["ad_cost"]]
-    y = df["sales"]
-
-    model = LinearRegression()
-    model.fit(X, y)
-
-    coef = model.coef_[0]
-    intercept = model.intercept_
-    prediction = model.predict([[new_ad_cost]])[0]
-
-    return coef, intercept, prediction
-
-
 tests = [
     {
         "ad_cost": [1, 2, 3, 4, 5, 6],
         "sales": [8, 11, 14, 16, 20, 23],
-        "new_ad_cost": 7
+        "new_ad_cost": 7,
+        "correct_coef": 2.9714285714285715,
+        "correct_intercept": 4.933333333333334,
+        "correct_prediction": 25.733333333333334
     },
     {
         "ad_cost": [2, 4, 6, 8],
         "sales": [10, 20, 30, 40],
-        "new_ad_cost": 10
+        "new_ad_cost": 10,
+        "correct_coef": 5.0,
+        "correct_intercept": 0.0,
+        "correct_prediction": 50.0
     },
     {
         "ad_cost": [1, 3, 5, 7],
         "sales": [5, 9, 13, 17],
-        "new_ad_cost": 9
+        "new_ad_cost": 9,
+        "correct_coef": 2.0,
+        "correct_intercept": 3.0,
+        "correct_prediction": 21.0
     }
 ]
+
+TOL = 1e-4
 
 if not hasattr(student, "linear_regression_predict"):
     print("錯誤：找不到 linear_regression_predict 函數")
     raise SystemExit
+
+passed_count = 0
 
 for i, test in enumerate(tests, start=1):
     ad_cost = test["ad_cost"]
@@ -215,29 +207,37 @@ for i, test in enumerate(tests, start=1):
 
     student_coef, student_intercept, student_prediction = student_result
 
-    correct_coef, correct_intercept, correct_prediction = get_correct_answer(
-        ad_cost, sales, new_ad_cost
-    )
+    correct_coef = test["correct_coef"]
+    correct_intercept = test["correct_intercept"]
+    correct_prediction = test["correct_prediction"]
 
-    if not np.isclose(student_coef, correct_coef):
+    student_coef = float(student_coef)
+    student_intercept = float(student_intercept)
+    student_prediction = float(student_prediction)
+
+    if not math.isclose(student_coef, correct_coef, rel_tol=TOL, abs_tol=TOL):
         print(f"第 {i} 筆測資 coef 錯誤")
         print("你的 coef:", student_coef)
         print("正確 coef:", correct_coef)
         raise SystemExit
 
-    if not np.isclose(student_intercept, correct_intercept):
+    if not math.isclose(student_intercept, correct_intercept, rel_tol=TOL, abs_tol=TOL):
         print(f"第 {i} 筆測資 intercept 錯誤")
         print("你的 intercept:", student_intercept)
         print("正確 intercept:", correct_intercept)
         raise SystemExit
 
-    if not np.isclose(student_prediction, correct_prediction):
+    if not math.isclose(student_prediction, correct_prediction, rel_tol=TOL, abs_tol=TOL):
         print(f"第 {i} 筆測資 prediction 錯誤")
         print("你的 prediction:", student_prediction)
         print("正確 prediction:", correct_prediction)
         raise SystemExit
 
-print("全部測資通過")
+    passed_count += 1
+    print(f"第 {i} 筆測資通過")
+
+print()
+print(f"結果：{passed_count} / {len(tests)} 筆測資通過")
 '''
 
         with open(runner_path, "w", encoding="utf-8") as f:
