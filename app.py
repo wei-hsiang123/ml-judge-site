@@ -249,7 +249,7 @@ print("全部測資通過")
                 cwd=tmpdir,
                 capture_output=True,
                 text=True,
-                timeout=30
+                timeout=60
             )
 
             output = result.stdout
